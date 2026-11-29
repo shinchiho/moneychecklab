@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>머니체크 랩 — 야간수당·실업급여·월세공제·육아지원금 1분 계산</title>
+<meta name="description" content="야간·교대수당, 실업급여, 월세 세액공제, 육아·아동 지원금을 2026년 최신 기준으로 1분 만에 계산합니다. 회원가입 없음, 입력값 저장 없음, 무료.">
+<meta name="theme-color" content="#2f5bff">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://shinchiho.github.io/moneychecklab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니체크 랩">
+<meta property="og:title" content="머니체크 랩 — 돈이 되는 계산, 1분이면 끝">
+<meta property="og:description" content="야간수당·실업급여·월세 세금 환급·육아 지원금을 2026년 기준으로 바로 계산합니다.">
+<meta property="og:url" content="https://shinchiho.github.io/moneychecklab/">
+<meta property="og:image" content="https://shinchiho.github.io/moneychecklab/assets/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/base.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "머니체크 랩",
+  "url": "https://shinchiho.github.io/moneychecklab/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web (모바일·PC)",
+  "inLanguage": "ko-KR",
+  "description": "야간·교대수당, 실업급여, 월세 세액공제, 육아·아동 지원금을 2026년 기준으로 계산하는 무료 웹 도구 모음.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "야간·교대수당 및 연장근로 계산",
+    "실업급여 모의계산과 수급자격 진단",
+    "월세 세액공제 및 연말정산 환급 진단",
+    "육아·아동 지원금 통합 자격 진단"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "계산 결과가 실제 급여나 수급액과 다른 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모든 계산기는 법령에 정해진 기준값(최저임금, 실업급여 상·하한액, 세액공제율, 지원금액)을 그대로 적용한 참고용 추정입니다. 실제 금액은 근로계약, 취업규칙, 근무표, 세대 구성, 지자체 조례에 따라 달라지므로 지급 기관의 확인이 우선합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "회원가입이나 개인정보 입력이 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 모든 계산은 브라우저 안에서만 이루어지고 입력값을 서버로 보내거나 저장하지 않습니다. 이름, 주민등록번호, 연락처를 받지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기준은 언제 자료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 11월 29일 기준입니다. 2026년 최저임금 10,320원, 2026년 구직급여 1일 상한 68,100원·하한 66,048원, 2026년 귀속 월세 세액공제 15%·17%, 2026년 부모급여·아동수당·첫만남이용권을 반영했습니다. 이미 확정 고시된 2027년 최저임금 10,700원도 선택할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 모든 계산기는 무료입니다. 운영을 위해 화면 일부에 광고가 표시될 수 있지만 계산 결과에는 영향을 주지 않습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true">₩</span>
+      <span>머니체크 랩<small>돈이 되는 계산, 1분이면 끝</small></span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="#tools" aria-current="page">계산기</a>
+      <a href="#guide">이용 안내</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>내 돈, <em>1분</em>이면<br>계산이 끝납니다</h1>
+        <p>야간수당부터 실업급여, 월세 세금 환급, 육아 지원금까지. 2026년 최신 기준을 반영한 계산기 네 가지를 한곳에 모았습니다. 가입 없이, 입력값 저장 없이 바로 확인하세요.</p>
+        <div class="hero-meta">
+          <span class="pill">기준일 <b>2026.11.29</b></span>
+          <span class="pill">최저임금 <b>2026년 10,320원</b></span>
+          <span class="pill">입력값 <b>저장 안 함</b></span>
+        </div>
+      </div>
+      <aside class="factcard" aria-label="2026년 주요 기준값">
+        <div class="factcard-head">2026년 기준값</div>
+        <div class="kv"><span>최저임금</span><b>10,320원</b></div>
+        <div class="kv"><span>구직급여 1일 상한</span><b>68,100원</b></div>
+        <div class="kv"><span>월세 공제 한도</span><b>연 1,000만 원</b></div>
+        <div class="kv"><span>부모급여 (0세)</span><b>월 100만 원</b></div>
+        <div class="factcard-foot">2027년 최저임금은 10,700원으로 확정 고시되었습니다.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tools" aria-label="계산기 목록">
+    <div class="search">
+      <span class="ico" aria-hidden="true">🔍</span>
+      <label class="sr-only" for="q">계산기 검색</label>
+      <input id="q" type="search" placeholder="무엇을 계산할까요? 예: 야간수당, 실업급여" autocomplete="off">
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="분류 필터">
+      <button class="chip" data-cat="all" aria-pressed="true">전체 4</button>
+      <button class="chip" data-cat="pay" aria-pressed="false">급여·노동</button>
+      <button class="chip" data-cat="job" aria-pressed="false">실업·소득</button>
+      <button class="chip" data-cat="tax" aria-pressed="false">세금·환급</button>
+      <button class="chip" data-cat="care" aria-pressed="false">육아·지원금</button>
+    </div>
+
+    <div class="tool-grid" id="grid">
+      <a class="tool-card" href="tools/night-pay/index.html" data-cat="pay" data-key="야간수당 교대수당 연장근로 주휴수당 시급 알바 아르바이트 최저임금 급여 월급 교대근무">
+        <span class="cat">급여·노동</span>
+        <span class="ic" aria-hidden="true">🌙</span>
+        <h3>야간·교대수당 &amp; 연장근로 계산기</h3>
+        <p>시급과 근무 시간만 넣으면 야간 50%, 연장 50%, 휴일 가산과 주휴수당까지 이번 달 예상액이 나옵니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+
+      <a class="tool-card" href="tools/unemployment/index.html" data-cat="job" data-key="실업급여 구직급여 수급자격 모의계산 권고사직 계약만료 고용보험 피보험단위기간 180일 소정급여일수">
+        <span class="cat">실업·소득</span>
+        <span class="ic" aria-hidden="true">💼</span>
+        <h3>실업급여 모의계산 &amp; 수급자격 진단기</h3>
+        <p>퇴사 전 월급과 가입기간으로 예상 수급액·수급일수를 계산하고, 받을 수 있는 조건인지 함께 진단합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+
+      <a class="tool-card" href="tools/rent-tax/index.html" data-cat="tax" data-key="월세 세액공제 연말정산 환급 총급여 5500 8000 무주택 세대주 15% 17% 1000만원">
+        <span class="cat">세금·환급</span>
+        <span class="ic" aria-hidden="true">🏠</span>
+        <h3>월세 세액공제 &amp; 연말정산 환급 진단기</h3>
+        <p>올해 낸 월세로 돌려받을 수 있는 세액공제액을 계산하고, 내가 공제 대상인지 항목별로 확인합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+
+      <a class="tool-card" href="tools/child-benefit/index.html" data-cat="care" data-key="부모급여 아동수당 첫만남이용권 출산지원금 육아수당 산후조리비 출생축하금 지원금">
+        <span class="cat">육아·지원금</span>
+        <span class="ic" aria-hidden="true">👶</span>
+        <h3>육아·아동 지원금 통합 자격 진단기</h3>
+        <p>아이 생년월만 넣으면 부모급여·아동수당·첫만남이용권과 지자체 지원금까지 지금 받을 금액을 정리합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+    </div>
+    <p class="empty" id="empty">검색 결과가 없습니다. 다른 단어로 찾아보세요.</p>
+  </section>
+
+  <!-- ── 광고 슬롯 A (허브 상단 하단형) ─────────────────────────────
+       애드센스: 아래 div 안에 <ins class="adsbygoogle"> 스크립트를 넣고
+       <head>에 adsbygoogle.js 를 추가하면 됩니다.
+       카카오 애드핏: <ins class="kakao_ad_area" data-ad-unit="DAN-xxxx"> 를 넣습니다.
+       광고 코드는 이 주석 아래 div 내부에만 넣어 주세요. -->
+  <div class="ad-slot" data-ad="hub-top" aria-hidden="true">광고 영역 (허브 상단)<br>애드센스·애드핏 코드 삽입 위치</div>
+
+  <section id="guide" class="prose">
+    <h2>머니체크 랩을 만든 이유</h2>
+    <p>돈에 관한 계산은 대부분 “내 경우엔 얼마지?”에서 막힙니다. 야간수당은 가산이 몇 겹인지, 실업급여는 상한액과 하한액 중 무엇이 적용되는지, 월세 공제는 15%인지 17%인지 헷갈립니다. 여기서는 그 판단을 계산기 하나로 끝낼 수 있게 정리했습니다.</p>
+    <ul>
+      <li><strong>법령 기준값을 그대로 씁니다.</strong> 최저임금 고시, 고용보험법 별표, 조세특례제한법, 보건복지부 보도자료의 숫자를 옮겨 적고 기준일을 화면에 표시합니다.</li>
+      <li><strong>진단까지 합니다.</strong> 금액만 보여 주지 않고, 받을 수 있는 조건을 항목별로 짚어 “확인 필요”를 남깁니다.</li>
+      <li><strong>아무것도 저장하지 않습니다.</strong> 입력값은 브라우저 메모리에만 있고, 화면을 닫으면 사라집니다.</li>
+    </ul>
+
+    <h2>계산기 한눈에 보기</h2>
+    <table class="stack">
+      <thead>
+        <tr><th>계산기</th><th>반영 기준과 출처</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>야간·교대수당</td><td>2026년 최저임금 10,320원 · 2027년 10,700원<br><span class="src">고용노동부 고시 제2025-47호·제2026-60호</span></td></tr>
+        <tr><td>실업급여</td><td>2026년 1일 상한 68,100원 · 하한 66,048원(8시간)<br><span class="src">고용보험법 제46조·시행령 제68조, 고용노동부 안내(2026.2)</span></td></tr>
+        <tr><td>월세 세액공제</td><td>2026년 귀속 15%·17%, 연 1,000만 원 한도<br><span class="src">조세특례제한법 제95조의2, 국세청 안내</span></td></tr>
+        <tr><td>육아·아동 지원금</td><td>2026년 부모급여·아동수당·첫만남이용권<br><span class="src">보건복지부 2026년 부모급여 안내, 아동수당법 시행령</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="faq" aria-label="자주 묻는 질문">
+    <h2 style="font-size:17px;margin:22px 0 10px;letter-spacing:-.02em;">자주 묻는 질문</h2>
+    <details open>
+      <summary>계산 결과가 실제 급여나 수급액과 다른 이유는 무엇인가요?</summary>
+      <p>모든 계산기는 법령에 정해진 기준값(최저임금, 실업급여 상·하한액, 세액공제율, 지원금액)을 그대로 적용한 참고용 추정입니다. 실제 금액은 근로계약·취업규칙·근무표·세대 구성·지자체 조례에 따라 달라지므로 지급 기관의 확인이 우선합니다.</p>
+    </details>
+    <details>
+      <summary>회원가입이나 개인정보 입력이 필요한가요?</summary>
+      <p>아닙니다. 모든 계산은 브라우저 안에서만 이루어지고 입력값을 서버로 보내거나 저장하지 않습니다. 이름·주민등록번호·연락처는 받지 않습니다.</p>
+    </details>
+    <details>
+      <summary>기준은 언제 자료인가요?</summary>
+      <p>2026년 11월 29일 기준입니다. 2026년 최저임금 10,320원, 2026년 구직급여 1일 상한 68,100원·하한 66,048원, 2026년 귀속 월세 세액공제 15%·17%, 2026년 부모급여·아동수당·첫만남이용권을 반영했습니다. 확정 고시된 2027년 최저임금 10,700원도 선택할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>무료인가요?</summary>
+      <p>네, 모든 계산기는 무료입니다. 운영을 위해 화면 일부에 광고가 표시될 수 있지만 계산 결과에는 영향을 주지 않습니다.</p>
+    </details>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="contact.html">문의</a>
+    </div>
+    <p><strong>머니체크 랩</strong> · 기준일 2026년 11월 29일 · 모든 계산 결과는 참고용이며 법적·세무적 자문이 아닙니다.</p>
+    <p>© 2026 MoneyCheck Lab. 계산 결과의 최종 판단은 급여 담당자, 고용센터, 국세청, 주민센터의 안내를 따르세요.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var grid = document.getElementById('grid');
+  var empty = document.getElementById('empty');
+  var cards = [].slice.call(grid.querySelectorAll('.tool-card'));
+  var cat = 'all';
+
+  function norm(s) { return (s || '').toLowerCase().replace(/\s+/g, ''); }
+
+  function apply() {
+    var term = norm(q.value);
+    var shown = 0;
+    cards.forEach(function (c) {
+      var okCat = cat === 'all' || c.dataset.cat === cat;
+      var hay = norm(c.textContent + ' ' + (c.dataset.key || ''));
+      var okTerm = !term || hay.indexOf(term) !== -1;
+      var show = okCat && okTerm;
+      c.classList.toggle('is-hidden', !show);
+      if (show) shown++;
+    });
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  q.addEventListener('input', apply);
+  document.getElementById('cats').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    cat = b.dataset.cat;
+    [].forEach.call(this.querySelectorAll('.chip'), function (x) {
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    apply();
+  });
+})();
+</script>
+</body>
+</html>

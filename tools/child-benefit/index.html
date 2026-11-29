@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>육아·아동 지원금 자격 진단기 (2026 부모급여·아동수당·첫만남이용권) | 머니체크 랩</title>
+<meta name="description" content="아이 생년월만 넣으면 2026년 부모급여(0세 100만·1세 50만), 아동수당(월 10만), 첫만남이용권(첫째 200만·둘째 300만)과 경기도·파주시 지자체 지원금까지 지금 받을 금액을 정리합니다.">
+<meta name="theme-color" content="#2f5bff">
+<link rel="canonical" href="https://shinchiho.github.io/moneychecklab/tools/child-benefit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니체크 랩">
+<meta property="og:title" content="육아·아동 지원금 통합 자격 진단기">
+<meta property="og:description" content="부모급여·아동수당·첫만남이용권·지자체 출생지원금을 아이 나이별로 한 번에 계산합니다.">
+<meta property="og:url" content="https://shinchiho.github.io/moneychecklab/tools/child-benefit/">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="../../assets/base.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "육아·아동 지원금 통합 자격 진단기",
+  "url": "https://shinchiho.github.io/moneychecklab/tools/child-benefit/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web (모바일·PC)",
+  "inLanguage": "ko-KR",
+  "description": "자녀 생년월과 거주 지역을 입력해 부모급여, 아동수당, 첫만남이용권, 지자체 출산지원금 수급액을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "부모급여는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 기준 만 2세 미만 모든 아동에게 0세(0~11개월)는 월 100만 원, 1세(12~23개월)는 월 50만 원을 지급합니다. 어린이집을 이용하면 영유아보육료를 뺀 차액을 현금으로 받습니다(0세 41만 6천 원, 1세는 차액 없음)." }
+    },
+    {
+      "@type": "Question",
+      "name": "아동수당은 언제까지 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년에는 만 9세 미만 아동에게 월 10만 원을 지급합니다. 비수도권은 5천 원, 인구감소지역은 1만 원(우대지역 2만 원)이 추가됩니다. 대상 연령은 2030년까지 매년 1세씩 늘어나 만 13세 미만이 될 예정입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "첫만남이용권은 얼마이고 언제까지 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "첫째아 200만 원, 둘째아 이상 300만 원을 국민행복카드 바우처로 지급합니다. 2024년 1월 1일 이후 출생아는 출생일로부터 2년 안에 사용해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년부터 제도가 바뀌나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "정부 예산안과 국회 논의에 첫만남이용권·부모급여·아동수당을 아이맞이지원금과 아동기본수당으로 통합하는 개편안이 올라 있습니다. 2027년 7월 이후 출생아부터 적용하는 안이지만 아직 법이 확정되지 않았으므로, 현재 받는 금액은 2026년 기준으로 계산했습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap-narrow">
+
+  <header class="topbar">
+    <a class="brand" href="../../index.html">
+      <span class="logo" aria-hidden="true">₩</span>
+      <span>머니체크 랩<small>육아·아동 지원금</small></span>
+    </a>
+    <nav class="topnav" aria-label="계산기 이동">
+      <a href="../../index.html">전체 계산기</a>
+    </nav>
+  </header>
+
+  <nav class="chips mt8" aria-label="다른 계산기">
+    <a class="chip" href="../night-pay/index.html" style="text-decoration:none;">🌙 야간수당</a>
+    <a class="chip" href="../unemployment/index.html" style="text-decoration:none;">💼 실업급여</a>
+    <a class="chip" href="../rent-tax/index.html" style="text-decoration:none;">🏠 월세공제</a>
+    <a class="chip" href="index.html" aria-current="page" style="text-decoration:none;">👶 육아지원금</a>
+  </nav>
+
+  <section class="hero" style="padding-top:14px;">
+    <h1>육아·아동 지원금<br>진단기</h1>
+    <p>아이 생년월만 넣으면 지금 받는 부모급여·아동수당, 출생 시 받는 첫만남이용권과 지자체 지원금까지 한 번에 정리합니다.</p>
+    <div class="hero-meta">
+      <span class="pill">0세 <b>월 100만 원</b></span>
+      <span class="pill">아동수당 <b>월 10만 원</b></span>
+      <span class="pill">첫만남 <b>200~300만 원</b></span>
+    </div>
+  </section>
+
+  <form class="card" id="form" autocomplete="off" onsubmit="return false;">
+    <div class="field">
+      <label for="count">자녀 수</label>
+      <select id="count">
+        <option value="1" selected>1명</option>
+        <option value="2">2명</option>
+        <option value="3">3명</option>
+        <option value="4">4명</option>
+      </select>
+    </div>
+
+    <div id="kids"></div>
+
+    <div class="field">
+      <label for="region">거주 지역 (아동수당 가산)</label>
+      <select id="region">
+        <option value="metro" selected>수도권 (서울·경기·인천)</option>
+        <option value="nonmetro">비수도권 (인구감소지역 아님)</option>
+        <option value="decline">인구감소지역 (+1만 원)</option>
+        <option value="decline2">인구감소 우대지역 (+2만 원)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="local">지자체 추가 지원 (선택)</label>
+      <select id="local">
+        <option value="none" selected>선택 안 함</option>
+        <option value="gg">경기도 — 산후조리비 50만 원</option>
+        <option value="paju">파주시 — 출생축하금 + 경기도 산후조리비</option>
+      </select>
+      <p class="hint">지자체 지원은 조례·예산에 따라 달라집니다. 신청 전 주민센터에서 확인하세요.</p>
+    </div>
+  </form>
+
+  <div class="result" id="result">
+    <div class="result-top">이번 달 받는 금액 (부모급여 + 아동수당)</div>
+    <div class="result-amount" id="monthly">—</div>
+    <div class="result-sub" id="monthlysub">—</div>
+    <div class="breakdown">
+      <div class="kv"><span>향후 12개월 예상 합계</span><b id="vYear">—</b></div>
+      <div class="kv"><span>출생 시 일시 지원 (첫만남 + 지자체)</span><b id="vBirth">—</b></div>
+      <div class="kv"><span>지금까지 받았어야 할 부모급여 누적</span><b id="vAccum">—</b></div>
+      <div class="kv total"><span>합계 (향후 12개월 + 출생 시 지원)</span><b id="vTotal">—</b></div>
+    </div>
+    <div id="banners"></div>
+    <div id="kidResults"></div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="copy">결과 복사</button>
+      <a class="btn ghost" href="../../index.html">다른 계산기</a>
+    </div>
+  </div>
+
+  <!-- ── 광고 슬롯 (결과 하단) : 애드센스·애드핏 코드를 이 div 안에 넣으세요 ── -->
+  <div class="ad-slot" data-ad="tool-childbenefit-bottom" aria-hidden="true">광고 영역<br>애드센스·애드핏 코드를 이 div 안에 넣으세요</div>
+
+  <section class="prose">
+    <h2>2026년 지원 기준</h2>
+    <table class="stack">
+      <thead><tr><th>지원</th><th>금액</th><th>대상</th></tr></thead>
+      <tbody>
+        <tr><td>부모급여</td><td>0세 월 100만 원<br>1세 월 50만 원</td><td>만 2세 미만(0~23개월) 모든 아동. 어린이집 이용 시 보육료 차액</td></tr>
+        <tr><td>아동수당</td><td>월 10만 원<br>(비수도권 +5천, 인구감소지역 +1만)</td><td>만 9세 미만 아동</td></tr>
+        <tr><td>첫만남이용권</td><td>첫째 200만 원<br>둘째 이상 300만 원</td><td>출생아, 국민행복카드 바우처</td></tr>
+        <tr><td>경기도 산후조리비</td><td>출생아 1인당 50만 원</td><td>경기도 거주 출산가정, 지역화폐</td></tr>
+        <tr><td>파주시 출생축하금</td><td>첫째 100만 · 둘째 200만 · 셋째 이상 300만 원</td><td>출생신고일 현재 파주시 거주 보호자 (2회 분할)</td></tr>
+      </tbody>
+    </table>
+    <p class="src">* 근거: 보건복지부 「2026년 부모급여, 이렇게 지원합니다」(2026.1.14), 아동수당법 시행령(2026.3.27·2026.9.10 개정), 파주시 다자녀 가정 지원사업 안내.</p>
+
+    <h2>신청 기한을 놓치지 마세요</h2>
+    <ul>
+      <li><strong>부모급여</strong> — 출생일로부터 60일 안에 신청하면 출생한 달부터 소급 지원됩니다.</li>
+      <li><strong>아동수당</strong> — 신청일이 속한 달부터 지급되며, 90일 안에 신청하면 소급됩니다.</li>
+      <li><strong>첫만남이용권</strong> — 출생신고와 함께 행복출산 원스톱 서비스로 신청하면 한 번에 처리됩니다.</li>
+      <li><strong>지자체 지원</strong> — 파주시 출생축하금은 자녀 출생일부터 1년 이내에 신청해야 합니다.</li>
+    </ul>
+
+    <h2>2027년 제도 개편 (확정 전)</h2>
+    <p>정부 예산안에는 첫만남이용권·부모급여·아동수당을 <strong>아이맞이지원금</strong>(첫째 1,000만 원·둘째 1,200만 원·셋째 이상 1,500만 원)과 <strong>아동기본수당</strong>(월 20만 원, 우대지역 30만 원, 0~1세 가정보육 시 30만 원 추가)으로 통합하는 안이 담겼습니다. 2027년 7월 1일 이후 출생아부터 적용하는 안이지만 국회 심의가 끝나지 않았습니다. 이 계산기는 확정된 2026년 기준으로만 계산합니다.</p>
+  </section>
+
+  <section class="faq">
+    <h2 style="font-size:17px;margin:22px 0 10px;letter-spacing:-.02em;">자주 묻는 질문</h2>
+    <details open>
+      <summary>부모급여는 얼마인가요?</summary>
+      <p>2026년 기준 0세(0~11개월)는 월 100만 원, 1세(12~23개월)는 월 50만 원입니다. 어린이집을 이용하면 영유아보육료를 뺀 차액을 현금으로 받습니다(0세 41만 6천 원, 1세는 차액 없음).</p>
+    </details>
+    <details>
+      <summary>아동수당은 언제까지 받나요?</summary>
+      <p>2026년에는 만 9세 미만 아동에게 월 10만 원을 지급합니다. 비수도권 5천 원, 인구감소지역 1만 원(우대지역 2만 원)이 추가됩니다. 대상은 2030년까지 매년 1세씩 늘어납니다.</p>
+    </details>
+    <details>
+      <summary>첫만남이용권은 얼마이고 언제까지 쓸 수 있나요?</summary>
+      <p>첫째아 200만 원, 둘째아 이상 300만 원을 국민행복카드 바우처로 지급합니다. 2024년 1월 1일 이후 출생아는 출생일부터 2년 안에 사용해야 합니다.</p>
+    </details>
+    <details>
+      <summary>2027년부터 제도가 바뀌나요?</summary>
+      <p>아이맞이지원금·아동기본수당으로 통합하는 개편안이 국회에 올라 있지만 아직 확정되지 않았습니다. 이 계산기는 확정된 2026년 기준으로 계산합니다.</p>
+    </details>
+  </section>
+
+  <section class="related">
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="related-grid">
+      <a class="related-card" href="../night-pay/index.html"><span class="ic" aria-hidden="true">🌙</span><span><strong>야간·교대수당</strong><span>맞벌이 급여 계산</span></span><span class="arrow">→</span></a>
+      <a class="related-card" href="../unemployment/index.html"><span class="ic" aria-hidden="true">💼</span><span><strong>실업급여 모의계산</strong><span>육아휴직 후 이직</span></span><span class="arrow">→</span></a>
+      <a class="related-card" href="../rent-tax/index.html"><span class="ic" aria-hidden="true">🏠</span><span><strong>월세 세액공제</strong><span>연말정산 환급액</span></span><span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="../../privacy.html">개인정보처리방침</a>
+      <a href="../../terms.html">이용약관</a>
+      <a href="../../contact.html">문의</a>
+    </div>
+    <p><strong>머니체크 랩</strong> · 기준일 2026년 11월 29일 · 참고용 계산입니다. 실제 지급 여부와 금액은 복지로·주민센터의 확인을 따르세요.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var REGION_ADDON = { metro: 0, nonmetro: 5000, decline: 10000, decline2: 20000 };
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    count: $('count'), kids: $('kids'), region: $('region'), local: $('local'),
+    monthly: $('monthly'), monthlysub: $('monthlysub'), vYear: $('vYear'), vBirth: $('vBirth'),
+    vAccum: $('vAccum'), vTotal: $('vTotal'), banners: $('banners'), kidResults: $('kidResults'), copy: $('copy')
+  };
+  var ORDINAL = ['첫째', '둘째', '셋째', '넷째'];
+  var DEFAULT_BIRTH = ['2025-03', '2023-09', '2021-05', '2019-01'];
+  var num = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var now = new Date();
+
+  function ageMonths(birth) {
+    if (!birth) return null;
+    var p = String(birth).split('-');
+    var y = Number(p[0]), m = Number(p[1]);
+    if (!y || !m) return null;
+    return (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
+  }
+  function ageText(m) {
+    if (m === null) return '—';
+    if (m < 0) return '출생 전';
+    if (m < 24) return '생후 ' + m + '개월';
+    return '만 ' + Math.floor(m / 12) + '세';
+  }
+
+  function buildInputs() {
+    var n = Number(els.count.value);
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      html += '<div class="field" data-kid="' + i + '">' +
+        '<label for="birth' + i + '">' + ORDINAL[i] + ' 생년월</label>' +
+        '<div class="row">' +
+        '<input id="birth' + i + '" type="month" value="' + DEFAULT_BIRTH[i] + '" min="2010-01" max="2027-12" style="flex:2;">' +
+        '<label class="checkline" style="flex:1;margin:0;font-size:12.5px;white-space:nowrap;">' +
+        '<input type="checkbox" id="care' + i + '"> 어린이집</label>' +
+        '</div></div>';
+    }
+    els.kids.innerHTML = html;
+    for (var j = 0; j < n; j++) {
+      $('birth' + j).addEventListener('change', calc);
+      $('birth' + j).addEventListener('input', calc);
+      $('care' + j).addEventListener('change', calc);
+    }
+    calc();
+  }
+
+  function parentPay(m, care) {
+    if (m === null || m < 0) return { amount: 0, label: '출생 전' };
+    if (m <= 11) return care
+      ? { amount: 416000, label: '0세 · 어린이집 차액(100만 − 보육료 58.4만)' }
+      : { amount: 1000000, label: '0세 가정양육' };
+    if (m <= 23) return care
+      ? { amount: 0, label: '1세 · 어린이집(보육료 51.5만 > 부모급여, 차액 없음)' }
+      : { amount: 500000, label: '1세 가정양육' };
+    return { amount: 0, label: '만 2세 이상 대상 아님' };
+  }
+
+  function childBenefit(m, addon) {
+    if (m === null || m < 0) return { amount: 0, label: '출생 전' };
+    if (m < 108) return { amount: 100000 + addon, label: '만 9세 미만' + (addon ? ' + 지역가산 ' + addon.toLocaleString('ko-KR') : '') };
+    return { amount: 0, label: '만 9세 이상 대상 아님' };
+  }
+
+  function calc() {
+    var n = Number(els.count.value);
+    var region = els.region.value;
+    var addon = REGION_ADDON[region];
+    var local = els.local.value;
+    var kids = [];
+
+    for (var i = 0; i < n; i++) {
+      var b = $('birth' + i) ? $('birth' + i).value : null;
+      var care = $('care' + i) ? $('care' + i).checked : false;
+      var m = ageMonths(b);
+      var pp = parentPay(m, care);
+      var cb = childBenefit(m, addon);
+      var first = i === 0 ? 2000000 : 3000000;
+      var localBirth = 0;
+      if (local === 'gg' || local === 'paju') localBirth += 500000; // 경기도 산후조리비
+      if (local === 'paju') localBirth += i === 0 ? 1000000 : i === 1 ? 2000000 : 3000000;
+      kids.push({ idx: i, birth: b, care: care, m: m, pp: pp, cb: cb, first: first, localBirth: localBirth });
+    }
+
+    var monthly = 0, next12 = 0, birthSum = 0, accum = 0, hasUnborn = false, hasOver9 = false, hasCare = false;
+
+    kids.forEach(function (k) {
+      monthly += k.pp.amount + k.cb.amount;
+      birthSum += k.first + k.localBirth;
+      if (k.m === null) return;
+      if (k.m < 0) { hasUnborn = true; return; }
+      // 누적 부모급여: 출생월부터 지금까지
+      for (var a = 0; a < Math.min(k.m, 24); a++) {
+        accum += (a <= 11 ? (k.care ? 416000 : 1000000) : (k.care ? 0 : 500000));
+      }
+      // 향후 12개월
+      for (var f = 0; f < 12; f++) {
+        var age = k.m + f;
+        next12 += parentPay(age, k.care).amount + childBenefit(age, addon).amount;
+      }
+      if (k.m >= 108) hasOver9 = true;
+      if (k.care) hasCare = true;
+    });
+
+    els.monthly.textContent = num(monthly);
+    els.monthlysub.textContent = kids.length + '명 기준 · ' + now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 · 아동수당 지역가산 ' + (addon ? '+' + addon.toLocaleString('ko-KR') + '원' : '없음(수도권)');
+    els.vYear.textContent = num(next12);
+    els.vBirth.textContent = num(birthSum);
+    els.vAccum.textContent = num(accum);
+    els.vTotal.textContent = num(next12 + birthSum);
+
+    var out = [];
+    if (hasUnborn) out.push('<div class="callout info">출생 전 자녀는 이번 달 금액에서 제외했습니다. 출생하면 첫만남이용권과 부모급여가 시작됩니다.</div>');
+    if (hasOver9) out.push('<div class="callout info">만 9세 이상 자녀는 아동수당 대상이 아닙니다. 2027년부터 연령이 매년 1세씩 확대됩니다.</div>');
+    if (hasCare) out.push('<div class="callout info">어린이집 이용 자녀는 부모급여를 보육료 차액으로 계산했습니다. 실제 차액은 보육료 고지액에 따라 달라집니다.</div>');
+    if (local !== 'none') out.push('<div class="callout warn">지자체 지원은 조례·예산에 따라 달라집니다. 파주시 출생축하금은 2회 분할(최초 지급 후 1년 뒤 잔액)이고, 거주 요건을 계속 충족해야 합니다.</div>');
+    out.push('<div class="callout ok">부모급여는 출생 60일 안에 신청하면 출생한 달부터 소급됩니다. 아직 신청하지 않았다면 지금 바로 주민센터나 복지로에서 신청하세요.</div>');
+    els.banners.innerHTML = out.join('');
+
+    var cards = kids.map(function (k) {
+      return '<div class="card mt16" style="box-shadow:none;">' +
+        '<div class="card-head"><h2 style="font-size:14px;">' + ORDINAL[k.idx] + ' · ' + ageText(k.m) + '</h2>' +
+        '<span>' + (k.birth || '생년월 없음') + '</span></div>' +
+        '<div class="kv"><span>부모급여 (이번 달)</span><b>' + num(k.pp.amount) + '</b></div>' +
+        '<div class="kv"><span>　' + k.pp.label + '</span><b></b></div>' +
+        '<div class="kv"><span>아동수당 (이번 달)</span><b>' + num(k.cb.amount) + '</b></div>' +
+        '<div class="kv"><span>　' + k.cb.label + '</span><b></b></div>' +
+        '<div class="kv"><span>첫만남이용권 (출생 시 1회)</span><b>' + num(k.first) + '</b></div>' +
+        (k.localBirth ? '<div class="kv"><span>지자체 출생 지원</span><b>' + num(k.localBirth) + '</b></div>' : '') +
+        '<div class="kv total"><span>이번 달 합계</span><b>' + num(k.pp.amount + k.cb.amount) + '</b></div>' +
+        '</div>';
+    }).join('');
+    els.kidResults.innerHTML = cards;
+
+    window.__calc = { monthly: monthly, next12: next12, birthSum: birthSum, accum: accum, kids: kids.length };
+  }
+
+  els.count.addEventListener('change', buildInputs);
+  els.region.addEventListener('change', calc);
+  els.local.addEventListener('change', calc);
+
+  els.copy.addEventListener('click', function () {
+    var c = window.__calc;
+    var text = '[머니체크 랩] 육아·아동 지원금\n이번 달 ' + num(c.monthly) + ' / 향후 12개월 ' + num(c.next12) +
+      '\n출생 지원(첫만남+지자체) ' + num(c.birthSum) + ' / 부모급여 누적 ' + num(c.accum);
+    var done = function () {
+      els.copy.textContent = '복사했어요';
+      setTimeout(function () { els.copy.textContent = '결과 복사'; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else { done(); }
+  });
+
+  buildInputs();
+})();
+</script>
+</body>
+</html>

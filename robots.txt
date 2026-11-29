@@ -1,0 +1,9 @@
+# 머니체크 랩 — robots.txt
+# 모든 계산기는 공개 페이지입니다. 관리용 경로는 없습니다.
+
+User-agent: *
+Allow: /
+Disallow: /screenshots/
+Disallow: /tests/
+
+Sitemap: https://shinchiho.github.io/moneychecklab/sitemap.xml
