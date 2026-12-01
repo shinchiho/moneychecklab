@@ -161,8 +161,7 @@
       <div class="kv"><span>계산 구간</span><b id="vPhase">—</b></div>
       <div class="kv"><span>근로장려금 (재산 감액 전)</span><b id="vEitcBase">—</b></div>
       <div class="kv"><span>근로장려금</span><b id="vEitc">—</b></div>
-      <div class="kv"><span>자녀장려금 (1명당 <span id="vPer">—</span>)</span><b id="vChild">—</b></div>
-      <div class="kv total"><span>합계</span><b id="vTotal">—</b></div>
+      <div class="kv"><span>자녀장려금 (1명당 <span id="vPer">—</span>)</span><b id="vChild">—</b></div>      <div class="kv total"><span>합계</span><b id="vTotal">—</b></div>
     </div>
 
     <div class="card-head" style="margin-top:16px;">자격 진단</div>
@@ -209,7 +208,7 @@
         <tr><td>재산 감액</td><td class="num">1억 7천만원 이상 ~ 2억 4천만원 미만</td><td>산정액의 50% 지급</td></tr>
         <tr><td>최소 지급액</td><td class="num">3만원</td><td>산정액이 1만 5천원 미만이면 지급 없음</td></tr>
         <tr><td>자녀장려금</td><td class="num">자녀 1명당 50만 ~ 100만원</td><td>18세 미만 부양자녀, 총소득 7,000만원 미만</td></tr>
-        <tr><td>지급 시기</td><td class="num">정기신청 8~9월, 반기신청 12월·6월</td><td>기한 후 신청은 산정액의 95%</td></tr>
+        <tr><td>지급 시기</td><td class="num">정기신청 5월 · 지급 8~9월</td><td>반기신청은 3월·9월 신청에 6월·12월 지급, 기한 후 신청은 95%</td></tr>
       </tbody>
     </table>
 
@@ -333,7 +332,7 @@
   </footer>
 </div>
 
-<script src="engine.js"></script>
+<script src="engine.js?v=20261201"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -363,7 +362,7 @@
     els.vPhase.textContent = phaseName[c.phase];
     els.vEitcBase.textContent = won(c.eitcBase);
     els.vEitc.textContent = won(c.eitc) + (c.half ? ' (50% 반영)' : '');
-    els.vPer.textContent = c.type === 'single' ? '해당 없음' : won(c.childPer);
+    els.vPer.textContent = c.type === 'single' ? '—' : won(c.childPer);
     els.vChild.textContent = won(c.child);
     els.vTotal.textContent = won(c.total);
 
