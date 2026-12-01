@@ -39,6 +39,8 @@
   show('사례1', c1);
 
   var c2 = MCL.calc({ start: '2026-01-01', end: '2026-06-30', monthlyWage: 2000000, annualBonus: 0, unusedDays: 6 });
+  eq('사례2 평균임금 산정일수', c2.periodDays, 91, 0);
+  eq('사례2 1일 평균임금', c2.avgDaily, 65934.07, 0.01);
   eq('사례2 퇴직금 자격없음', c2.eligible ? 1 : 0, 0, 0);
   eq('사례2 퇴직금', c2.severance, 0, 0);
   eq('사례2 연차 발생', c2.accrual, 5, 0);
@@ -47,7 +49,8 @@
 
   var c3 = MCL.calc({ start: '2023-03-02', end: '2026-11-30', monthlyWage: 2500000, annualBonus: 2400000, unusedDays: 3 });
   eq('사례3 재직일수', c3.tenureDays, 1370, 0);
-  eq('사례3 1일 평균임금', c3.avgDaily, 88043.48, 0.01);
+  eq('사례3 평균임금 산정일수', c3.periodDays, 91, 0);
+  eq('사례3 1일 평균임금', c3.avgDaily, 89010.99, 0.01);
   eq('사례3 퇴직금', c3.severance, 10775382, 1);
   eq('사례3 연차 발생', c3.accrual, 16, 0);
   eq('사례3 연차수당', c3.leavePay, 287081.34, 0.02);

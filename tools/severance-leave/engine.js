@@ -72,12 +72,12 @@ var MCL = (function () {
     if (!hourly && monthly > 0) hourly = monthly / 209;
     res.ordinaryDaily = hourly * dailyHours;
 
-    // 평균임금 산정기간: 마지막 근무일 3개월 전 같은 날 ~ 마지막 근무일 전날
-    var from = addMonthsClamped(end, -3);
+    // 평균임금 산정기간: 퇴직일(마지막 근무일 다음 날) 3개월 전 같은 날 ~ 마지막 근무일
+    var retire = new Date(end.getTime() + DAY);
+    var from = addMonthsClamped(retire, -3);
     res.periodStart = from.toISOString().slice(0, 10);
-    var periodEnd = new Date(end.getTime() - DAY);
-    res.periodEnd = periodEnd.toISOString().slice(0, 10);
-    res.periodDays = Math.round((end - from) / DAY);
+    res.periodEnd = end.toISOString().slice(0, 10);
+    res.periodDays = Math.round((retire - from) / DAY);
 
     // 3개월 임금총액 = 월급 × 3 + 연간 상여금 × 3/12
     res.wageTotal3m = monthly * 3 + bonus * 3 / 12;
