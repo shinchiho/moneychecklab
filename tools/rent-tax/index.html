@@ -12,7 +12,10 @@
 <meta property="og:title" content="월세 세액공제 계산기 — 연말정산 환급 진단">
 <meta property="og:description" content="2026년 귀속 기준 15%·17%, 연 1,000만 원 한도. 내 월세로 얼마를 돌려받는지 1분 만에 확인하세요.">
 <meta property="og:url" content="https://shinchiho.github.io/moneychecklab/tools/rent-tax/">
+<meta property="og:image" content="https://shinchiho.github.io/moneychecklab/assets/og-cover.png">
 <meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="머니체크 랩">
 <link rel="stylesheet" href="../../assets/base.css">
 <script type="application/ld+json">
 {
@@ -46,7 +49,32 @@
       "@type": "Question",
       "name": "부모님 명의 계약서에 내가 살면 공제받을 수 있나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "임차 명의가 본인 또는 본인의 기본공제 대상자(부모님 등)여야 하고, 공제를 받는 근로자가 그 주택에 전입해 주민등록 주소와 계약서 주소가 같아야 합니다. 명의와 주소 요건이 모두 맞아야 하므로 계약 전에 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "주말부부는 각자 월세 세액공제를 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일 이후 지급한 월세부터 세대주와 배우자의 주소지가 서로 다른 시·군·구이고, 배우자도 소득·무주택·주택·계약·전입 요건을 모두 갖추면 각자 공제받을 수 있습니다. 다만 부부 합산 공제 대상 월세 한도는 연 1,000만 원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "월세 공제 한도가 1,400만 원으로 늘어난다던데요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 11월 30일 국회 재정경제위원회에서 월세 세액공제 대상 한도를 연 1,000만 원에서 1,400만 원으로 올리는 안이 의결되었지만, 본회의 통과와 공포 전이라 아직 확정된 법이 아닙니다. 2026년 귀속 연말정산에는 현행 연 1,000만 원 한도가 적용됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "현금으로 월세를 냈는데 영수증이 없어도 공제받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "국세청은 계좌이체 내역이나 현금영수증처럼 지급 사실을 확인할 수 있는 증명을 요구합니다. 현금으로 냈다면 현금영수증을 발급받거나 임대인의 확인서와 계약서를 준비해야 합니다. 증명이 없으면 연말정산 때 공제가 인정되지 않을 수 있습니다." }
     }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "머니체크 랩", "item": "https://shinchiho.github.io/moneychecklab/" },
+    { "@type": "ListItem", "position": 2, "name": "월세 세액공제 계산기", "item": "https://shinchiho.github.io/moneychecklab/tools/rent-tax/" }
   ]
 }
 </script>
@@ -64,6 +92,8 @@
       <a href="../../index.html">전체 계산기</a>
     </nav>
   </header>
+
+  <p class="crumb"><a href="../../index.html">머니체크 랩</a> <span aria-hidden="true">›</span> <span aria-current="page">월세 세액공제 계산기</span></p>
 
   <nav class="chips mt8" aria-label="다른 계산기">
     <a class="chip" href="../night-pay/index.html" style="text-decoration:none;">🌙 야간수당</a>
@@ -189,9 +219,50 @@
       <li>임차 명의가 본인 또는 기본공제 대상자이고, 전입해 주민등록 주소와 계약서 주소가 같을 것</li>
     </ul>
 
+    <h2>케이스별 계산 예시 (2026년 귀속)</h2>
+    <p>같은 월세라도 총급여와 종합소득금액에 따라 공제율이 달라집니다. 아래는 이 계산기에 값을 넣어 나온 결과입니다.</p>
+    <table class="stack">
+      <thead><tr><th>사례</th><th>입력값</th><th>공제율</th><th>공제 대상 월세</th><th>세액공제액</th></tr></thead>
+      <tbody>
+        <tr><td>사회초년생 원룸</td><td data-th="입력값">총급여 4,500만 · 종합소득 4,500만 이하 · 월세 60만 × 12개월</td><td data-th="공제율" class="num">17%</td><td data-th="공제 대상 월세" class="num">7,200,000원</td><td data-th="세액공제액" class="num">1,224,000원</td></tr>
+        <tr><td>고소득 직장인(한도 적용)</td><td data-th="입력값">총급여 7,000만 · 월세 90만 × 12개월</td><td data-th="공제율" class="num">15%</td><td data-th="공제 대상 월세" class="num">10,000,000원<br><span class="src">한도 적용</span></td><td data-th="세액공제액" class="num">1,500,000원</td></tr>
+        <tr><td>총급여 5,500만 이하이지만 소득이 섞인 경우</td><td data-th="입력값">총급여 5,500만 · 종합소득 4,500만 초과 · 월세 50만 × 12개월</td><td data-th="공제율" class="num">15%</td><td data-th="공제 대상 월세" class="num">6,000,000원</td><td data-th="세액공제액" class="num">900,000원</td></tr>
+        <tr><td>총급여 초과</td><td data-th="입력값">총급여 8,500만 · 월세 70만 × 12개월</td><td data-th="공제율" class="num">해당 없음</td><td data-th="공제 대상 월세" class="num">—</td><td data-th="세액공제액" class="num">0원</td></tr>
+      </tbody>
+    </table>
+    <p class="src">* 지방소득세(세액공제액의 10%)를 포함하면 첫 번째 사례는 1,346,400원, 두 번째는 1,650,000원입니다. 세액공제는 이미 낸 세금에서 빼 주는 방식이라, 실제 환급액은 결정세액과 기납부세액에 따라 달라집니다.</p>
+
+    <h2>자주 틀리는 부분</h2>
+    <ul>
+      <li><strong>17% 구간은 두 기준을 모두 넘춰야 합니다.</strong> 총급여 5,500만 원 이하여도 근로 외 소득으로 종합소득금액이 4,500만 원을 넘으면 15%가 적용됩니다. 계산기의 ‘종합소득금액’ 선택을 대충 넘기면 금액이 달라집니다.</li>
+      <li><strong>한도는 부부 합산입니다.</strong> 주말부부로 각자 공제받아도 두 사람을 합쳐 연 1,000만 원이 상한입니다.</li>
+      <li><strong>세대원은 조건이 더 까다롭습니다.</strong> 세대주가 주택청약·주택임차차입금 원리금 상환 등 주택 관련 공제를 받지 않을 때만 가능합니다.</li>
+      <li><strong>전입 전에 낸 월세는 빠집니다.</strong> 주민등록 전입일 이후에 지급한 월세만 인정되고, 계약서 주소와 주민등록 주소가 달라도 안 됩니다.</li>
+      <li><strong>증빙이 없으면 공제도 없습니다.</strong> 계좌이체 내역이나 현금영수증이 필요합니다. 회사 제출 서류는 매년 바뀌지 않지만, 계약서 사본과 납부 내역을 함께 내는 경우가 많습니다.</li>
+      <li><strong>월세액 소득공제와 중복되지 않습니다.</strong> 총급여 8,000만 원 이하라면 공제율이 높은 세액공제를 고르는 편이 유리합니다.</li>
+    </ul>
+
+    <h2>연말정산 때 확인하는 순서</h2>
+    <ol class="steps">
+      <li><b>총급여를 먼저 확인합니다</b><span>근로소득 원천징수영수증의 총급여액(비과세 제외)입니다. 연봉과 다를 수 있습니다.</span></li>
+      <li><b>연간 월세 납부액을 계산합니다</b><span>계좌이체 내역으로 월별 금액과 개월 수를 확인합니다. 중도 입주·이사했다면 실제 납부한 달만 넣습니다.</span></li>
+      <li><b>네 가지 요건을 확인합니다</b><span>무주택 세대주(또는 세대원), 85㎡ 이하·기준시가 4억 이하 주택, 임차 명의, 주소 일치.</span></li>
+      <li><b>회사에 서류를 제출합니다</b><span>월세액 세액공제 신청서, 임대차계약서 사본, 계좌이체 내역이나 현금영수증.</span></li>
+      <li><b>다음 계약 전에 다시 점겁합니다</b><span>이사·전입·명의 변경이 있으면 요건이 깨집니다. 계약 갱신 전에 주소와 명의부터 확인하세요.</span></li>
+    </ol>
+
     <h2>2026년에 달라진 점</h2>
     <p>2026년 1월 1일 이후 지급한 월세부터 <strong>주말부부 배우자 공제</strong>가 가능해졌습니다. 세대주와 배우자의 주소지가 서로 다른 시·군·구이고, 배우자도 소득·무주택·주택·계약·전입 요건을 갖추면 각자 공제받을 수 있습니다. 다만 부부 합산 한도는 1,000만 원입니다.</p>
-    <p>정부의 2026년 세제개편안에는 공제 대상 월세 한도를 1,200만 원으로 올리고 청년 공제율을 17%로 높이는 방안이 담겼지만, <strong>아직 확정된 법이 아닙니다.</strong> 2026년 귀속 연말정산에는 현행 1,000만 원 한도가 적용됩니다.</p>
+    <p>정부의 2026년 세제개편안에는 공제 대상 월세 한도를 1,200만 원으로 올리고 청년 공제율을 높이는 방안이 담겼습니다. 이후 2026년 11월 30일 국회 재정경제위원회에서 한도를 <strong>연 1,400만 원</strong>으로 올리는 안이 의결됐지만, 본회의 통과와 공포 전이라 <strong>아직 확정된 법이 아닙니다.</strong> 2026년 귀속 연말정산에는 현행 연 1,000만 원 한도가 적용됩니다.</p>
+
+    <h2>근거 자료</h2>
+    <ul>
+      <li>조세특례제한법 제95조의2(월세액에 대한 세액공제) — <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a></li>
+      <li>국세청 연말정산 안내·월세액 세액공제 신청서 — <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">홈택스</a></li>
+      <li>지방소득세 10% 가산 — 지방세법(개인지방소득세)</li>
+      <li>상담 — 국세상담센터 126</li>
+    </ul>
+    <p class="src">* 기준일 2026년 12월 1일. 2026년 귀속 기준이며, 2027년 이후 한도·공제율 변경안은 확정 전입니다.</p>
   </section>
 
   <section class="faq">
@@ -208,6 +279,18 @@
       <summary>부모님 명의 계약서에 내가 살면 공제받을 수 있나요?</summary>
       <p>임차 명의가 본인 또는 기본공제 대상자여야 하고, 공제를 받는 근로자가 그 집에 전입해 주소가 일치해야 합니다. 명의와 주소 요건을 모두 확인하세요.</p>
     </details>
+    <details>
+      <summary>주말부부는 각자 월세 세액공제를 받을 수 있나요?</summary>
+      <p>2026년 1월 1일 이후 지급한 월세부터 가능합니다. 세대주와 배우자의 주소지가 서로 다른 시·군·구이고, 배우자도 소득·무주택·주택·계약·전입 요건을 모두 갖추면 각자 공제받을 수 있습니다. 다만 부부 합산 공제 대상 월세 한도는 연 1,000만 원입니다.</p>
+    </details>
+    <details>
+      <summary>월세 공제 한도가 1,400만 원으로 늘어난다던데요?</summary>
+      <p>2026년 11월 30일 국회 재정경제위원회에서 연 1,000만 원을 1,400만 원으로 올리는 안이 의결됐지만, 본회의 통과와 공포 전입니다. 확정되지 않은 안은 계산에 넣지 않았으므로, 이 계산기는 2026년 귀속 현행 한도인 연 1,000만 원으로 계산합니다.</p>
+    </details>
+    <details>
+      <summary>현금으로 월세를 냈는데 영수증이 없어도 공제받을 수 있나요?</summary>
+      <p>지급 사실을 확인할 수 있는 증명이 필요합니다. 현금영수증을 발급받거나, 임대인의 확인서와 계약서를 준비하세요. 계좌이체 내역이 가장 확실한 증빙입니다.</p>
+    </details>
   </section>
 
   <section class="related">
@@ -219,13 +302,24 @@
     </div>
   </section>
 
+  <section class="promo compact" aria-label="토스 앱 미니앱 안내">
+    <div class="promo-head">
+      <span class="promo-badge">무료 미니앱</span>
+      <h2>토스 앱에서도 쓸 수 있어요</h2>
+    </div>
+    <p>이 사이트를 만든 사람이 토스 앱인토스에 올린 무료 미니앱이 다섯 가지 있습니다. ‘새는돈 진단기’는 고정지출을 점검하는 미니앱으로, 월세·구독료처럼 매달 나가는 돈을 확인할 때 함께 쓰기 좋습니다.</p>
+    <div class="chips"><a class="chip" href="../../index.html#toss">미니앱 5종 보기 →</a></div>
+  </section>
+
   <footer class="footer">
     <div class="footer-links">
+      <a href="../../index.html">홈</a>
+      <a href="../../about.html">소개</a>
       <a href="../../privacy.html">개인정보처리방침</a>
       <a href="../../terms.html">이용약관</a>
       <a href="../../contact.html">문의</a>
     </div>
-    <p><strong>머니체크 랩</strong> · 기준일 2026년 11월 29일 · 참고용 계산이며 세무 자문이 아닙니다. 실제 공제 여부는 국세청 안내와 회사 연말정산 담당자의 확인을 따르세요.</p>
+    <p><strong>머니체크 랩</strong> · 기준일 2026년 12월 1일 · 참고용 계산이며 세무 자문이 아닙니다. 실제 공제 여부는 국세청 안내와 회사 연말정산 담당자의 확인을 따르세요.</p>
   </footer>
 </div>
 

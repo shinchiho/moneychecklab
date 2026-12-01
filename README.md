@@ -1,27 +1,28 @@
-# 머니체크 랩 — 돈 계산·진단 웹 툴 네트워크 (로컬 완성본)
+# 머니체크 랩 — 돈 계산·진단 웹 툴 네트워크
 
-2026-11-29 구축. 외부 공개 배포는 하지 않았고, 로컬에서 실물 검수까지 마친 상태입니다.
+2026-11-29 구축, GitHub Pages(`https://shinchiho.github.io/moneychecklab/`)에 공개 배포.
+2026-12-01 애드센스 승인 기준에 맞춰 소개 페이지 신설, 계산기 4종 해설·사례·FAQ 보강, 토스 앱인토스 미니앱 안내 추가.
 
 ```
-money-tools-network/
-├── index.html                 # 통합 허브 (검색·분류 필터·광고 슬롯·FAQ)
-├── privacy.html               # 개인정보처리방침
+moneychecklab/
+├── index.html                 # 통합 허브 (검색·분류 필터·기준값·미니앱 안내·FAQ)
+├── about.html                 # 소개 (운영 방식·기준값 출처·편집 원칙·업데이트 기록)
+├── privacy.html               # 개인정보처리방침 (광고·쿠키 조항 포함)
 ├── terms.html                 # 이용약관
-├── contact.html               # 문의
+├── contact.html               # 문의 (오류 제보·기준 갱신 요청·처리 순서)
 ├── sitemap.xml · robots.txt   # SEO
+├── googleee7b4af4db21f690.html # 구글 서치 콘솔 소유확인
 ├── assets/base.css            # 공통 디자인 시스템 (라이트/다크, 모바일 퍼스트)
-├── tools/
-│   ├── night-pay/index.html   # 1. 야간·교대수당 & 연장근로 계산기
-│   ├── unemployment/index.html# 2. 실업급여 모의계산 & 수급자격 진단기
-│   ├── rent-tax/index.html    # 3. 월세 세액공제 & 연말정산 환급 진단기
-│   └── child-benefit/index.html # 4. 육아·아동 지원금 통합 자격 진단기
-├── screenshots/               # 검수 스크린샷 (390px 모바일 전면 + 허브 데스크톱)
-├── tests/run_checks.py        # 자동 검수 101항목
-└── scheduled-action-draft.md  # 기준값 갱신 점검 scheduled action 초안 (미등록)
+├── assets/og-cover.png        # OG 이미지
+└── tools/
+    ├── night-pay/index.html   # 1. 야간·교대수당 & 연장근로 계산기
+    ├── unemployment/index.html# 2. 실업급여 모의계산 & 수급자격 진단기
+    ├── rent-tax/index.html    # 3. 월세 세액공제 & 연말정산 환급 진단기
+    └── child-benefit/index.html # 4. 육아·아동 지원금 통합 자격 진단기
 ```
 
 브랜드: **머니체크 랩** (MoneyCheck Lab) · 슬로건 “돈이 되는 계산, 1분이면 끝”
-기준일 표기: 2026년 11월 29일 (모든 페이지 하단·히어로에 노출)
+기준일 표기: 2026년 12월 1일 (모든 페이지 하단·히어로에 노출, 매월 1일 점검)
 
 ---
 

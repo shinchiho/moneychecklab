@@ -3,11 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>문의 — 머니체크 랩</title>
-<meta name="description" content="머니체크 랩 계산기 오류 제보, 기준값 갱신 요청, 제휴 문의 안내.">
+<title>문의 — 오류 제보와 기준값 갱신 요청 | 머니체크 랩</title>
+<meta name="description" content="머니체크 랩 계산기 오류 제보, 바뀐 법령·기준값 갱신 요청, 광고·제휴 문의 방법과 처리 순서를 안내합니다. 영업일 3일 이내에 확인합니다.">
+<meta name="theme-color" content="#2f5bff">
 <meta name="robots" content="index, follow">
+<meta name="author" content="머니체크 랩">
 <link rel="canonical" href="https://shinchiho.github.io/moneychecklab/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니체크 랩">
+<meta property="og:title" content="문의 — 머니체크 랩">
+<meta property="og:description" content="계산 오류 제보, 기준값 갱신 요청, 광고·제휴 문의 안내.">
+<meta property="og:url" content="https://shinchiho.github.io/moneychecklab/contact.html">
+<meta property="og:image" content="https://shinchiho.github.io/moneychecklab/assets/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/base.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "머니체크 랩 문의",
+  "url": "https://shinchiho.github.io/moneychecklab/contact.html",
+  "inLanguage": "ko-KR",
+  "description": "계산 오류 제보와 기준값 갱신 요청을 받는 문의 페이지.",
+  "isPartOf": { "@type": "WebSite", "name": "머니체크 랩", "url": "https://shinchiho.github.io/moneychecklab/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "머니체크 랩", "item": "https://shinchiho.github.io/moneychecklab/" },
+    { "@type": "ListItem", "position": 2, "name": "문의", "item": "https://shinchiho.github.io/moneychecklab/contact.html" }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap-narrow">
@@ -18,48 +49,81 @@
     </a>
     <nav class="topnav" aria-label="주요 메뉴">
       <a href="index.html">계산기</a>
-      <a href="privacy.html">개인정보처리방침</a>
-      <a href="terms.html">이용약관</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html" aria-current="page">문의</a>
     </nav>
   </header>
 
-  <section class="hero" style="padding-top:10px;">
-    <h1 style="font-size:26px;">문의</h1>
-    <p>계산 결과가 이상하거나, 바뀐 법령을 반영해 달라는 요청을 받습니다. 아래 내용을 적어 보내 주시면 확인 후 반영합니다.</p>
+  <p class="crumb"><a href="index.html">머니체크 랩</a> <span aria-hidden="true">›</span> <span aria-current="page">문의</span></p>
+
+  <section class="hero" style="padding-top:12px;">
+    <h1 style="font-size:clamp(24px,6.4vw,32px);">문의</h1>
+    <p>계산 결과가 이상하거나, 바뀐 법령을 반영해 달라는 요청을 받습니다. 계산기 이름과 입력값을 함께 적어 보내 주시면 확인이 빠릅니다.</p>
   </section>
 
   <div class="card">
-    <div class="kv"><span>이메일</span><b>github.com/shinchiho/moneychecklab/issues</b></div>
-    <div class="kv"><span>답변 기한</span><b>영업일 3일 이내</b></div>
+    <div class="kv"><span>접수처</span><b><a href="https://github.com/shinchiho/moneychecklab/issues" target="_blank" rel="noopener">GitHub 저장소 이슈</a></b></div>
+    <div class="kv"><span>확인 기한</span><b>영업일 3일 이내</b></div>
     <div class="kv"><span>운영</span><b>1인 운영</b></div>
+    <div class="kv"><span>비용</span><b>무료</b></div>
   </div>
+  <p class="src" style="margin-top:10px;">* GitHub 계정이 없어도 이슈 페이지에서 내용을 읽을 수 있습니다. 급하게 답이 필요한 개인 급여·세무 문제는 아래 기관 상담을 먼저 이용하세요.</p>
 
   <section class="prose">
     <h2>이런 내용을 보내 주세요</h2>
     <ul>
-      <li><strong>계산 오류</strong> — 사용한 계산기, 입력값(예: 시급 12,000원, 22:00–07:00, 휴게 60분), 화면에 나온 결과</li>
-      <li><strong>기준 변경</strong> — 바뀐 법령·고시의 이름과 시행일, 출처 링크</li>
-      <li><strong>개선 요청</strong> — 필요하다고 생각하는 계산기나 항목</li>
-      <li><strong>제휴·광고</strong> — 광고 게재나 콘텐츠 제휴 문의</li>
+      <li><strong>계산 오류</strong> — 사용한 계산기, 입력값(예: 시급 12,000원 · 22:00–07:00 · 휴게 60분 · 월 15일), 화면에 나온 결과, 예상한 결과</li>
+      <li><strong>기준 변경</strong> — 바뀐 법령·고시의 이름과 시행일, 확인할 수 있는 출처 링크</li>
+      <li><strong>개선 요청</strong> — 필요하다고 생각하는 계산기나 항목, 지금 화면에서 불편한 점</li>
+      <li><strong>광고·제휴</strong> — 광고 게재나 콘텐츠 제휴 문의. 제안 내용과 담당자 연락처를 적어 주세요</li>
     </ul>
-    <p class="src">* 개인정보(주민등록번호, 계좌번호 등)는 보내지 마세요. 계산에 필요한 숫자만 알려 주시면 됩니다.</p>
+    <div class="callout warn">주민등록번호, 계좌번호, 카드번호 같은 개인정보는 보내지 마세요. 계산에 필요한 숫자와 조건만 알려 주시면 재현해서 확인할 수 있습니다.</div>
+
+    <h2>처리 순서</h2>
+    <ol class="steps">
+      <li><b>접수 내용을 읽고 재현해 봅니다</b><span>같은 입력값을 계산기에 넣어 화면 결과가 같은지 확인합니다.</span></li>
+      <li><b>근거 자료로 맞는 값을 확인합니다</b><span>법령·고시 원문이나 담당 기관 안내를 확인해 계산식 또는 기준값 중 어디가 문제인지 가립니다.</span></li>
+      <li><b>고치고 다시 검증합니다</b><span>계산식이나 기준값을 수정하면 경계 사례까지 넣어 결과를 다시 확인합니다.</span></li>
+      <li><b>회신하고 업데이트 기록에 남깁니다</b><span>고친 내용과 반영 날짜를 알려 드리고, <a href="about.html">소개 페이지</a>의 업데이트 기록에 남깁니다.</span></li>
+    </ol>
+
+    <h2>자주 받는 문의</h2>
+    <div class="faq" style="margin-top:8px;">
+      <details open>
+        <summary>계산 결과가 회사 급여명세서와 달라요</summary>
+        <p>계산기는 근로기준법 제56조의 가산 규정을 기준으로 한 참고값입니다. 실제 지급액은 근로계약·취업규칙·근무표·휴게 규정·5인 이상 여부에 따라 달라집니다. 근무표의 시작·종료·휴게 시간을 먼저 확인하고, 차이가 남으면 그 조건을 알려 주세요.</p>
+      </details>
+      <details>
+        <summary>기준값이 오래된 것 같아요</summary>
+        <p>각 페이지 하단에 기준일을 표시하고 매월 1일 기준값을 점검합니다. 국회에서 확정되지 않은 개정안은 계산에 넣지 않기 때문에, 이미 발표된 개정 내용과 금액이 다를 수 있습니다. 바뀐 고시·법령의 시행일과 출처를 알려 주시면 바로 확인합니다.</p>
+      </details>
+      <details>
+        <summary>광고를 넣고 싶은데 조건이 있나요?</summary>
+        <p>급여·세금·지원금 계산과 관련된 서비스나 정보성 콘텐츠만 검토합니다. 대출·투자·보험처럼 이용자에게 금전적 위험이 큰 광고는 계산 결과의 신뢰도와 충돌할 수 있어 받지 않습니다.</p>
+      </details>
+      <details>
+        <summary>내 정보를 지워 달라고 요청할 수 있나요?</summary>
+        <p>사이트는 이름·연락처·주민등록번호를 받지 않고, 계산기에 입력한 값도 서버에 저장하지 않습니다. 브라우저 탭을 닫으면 입력값은 사라집니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</p>
+      </details>
+    </div>
 
     <h2>바로 확인할 수 있는 곳</h2>
     <ul>
-      <li>급여·최저임금 — 고용노동부 고객상담센터 1350</li>
-      <li>실업급여 — 고용24(work24.go.kr), 관할 고용센터</li>
-      <li>연말정산·월세 공제 — 국세청 홈택스, 국세상담센터 126</li>
-      <li>육아 지원금 — 복지로(bokjiro.go.kr), 보건복지상담센터 129, 주민센터</li>
+      <li>급여·최저임금·주휴수당 — 고용노동부 고객상담센터 <strong>1350</strong></li>
+      <li>실업급여 — <a href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24</a>, 거주지 관할 고용센터</li>
+      <li>연말정산·월세 세액공제 — <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">홈택스</a>, 국세상담센터 <strong>126</strong></li>
+      <li>육아·아동 지원금 — <a href="https://www.bokjiro.go.kr/" target="_blank" rel="noopener">복지로</a>, 보건복지상담센터 <strong>129</strong>, 주민센터</li>
     </ul>
   </section>
 
   <footer class="footer">
     <div class="footer-links">
       <a href="index.html">홈</a>
+      <a href="about.html">소개</a>
       <a href="privacy.html">개인정보처리방침</a>
       <a href="terms.html">이용약관</a>
     </div>
-    <p>© 2026 MoneyCheck Lab.</p>
+    <p>© 2026 MoneyCheck Lab. 기준일 2026년 12월 1일.</p>
   </footer>
 </div>
 </body>
