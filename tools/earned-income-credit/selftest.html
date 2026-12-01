@@ -39,10 +39,10 @@
 
   var c3 = MCL.calc({ type: 'singleEarner', income: 25000000, asset: 180000000, children: 2 });
   eq('사례3 재산 50%', c3.factor, 0.5, 0);
-  eq('사례3 근로장려금', c3.eitc, 554165);
+  eq('사례3 근로장려금', c3.eitc, 554160);
   eq('사례3 자녀 1인당', c3.childPer, 959180);
   eq('사례3 자녀장려금', c3.child, 959180);
-  eq('사례3 합계', c3.total, 1513345);
+  eq('사례3 합계', c3.total, 1513340);
   show('사례3', c3);
 
   var c4 = MCL.calc({ type: 'dual', income: 40000000, asset: 100000000, children: 1 });

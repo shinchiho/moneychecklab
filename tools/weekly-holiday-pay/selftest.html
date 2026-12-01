@@ -20,7 +20,7 @@
   function eq(name, actual, expected, tol) {
     var ok = Math.abs(actual - expected) <= (tol === undefined ? 1 : tol);
     if (!ok) fails++;
-    lines.push((ok ? 'PASS ' : 'FAIL ') + name + ' — 실제 ' + Math.round(actual) + ' / 기대 ' + expected);
+    lines.push((ok ? 'PASS ' : 'FAIL ') + name + ' — 실제 ' + (tol < 1 ? actual.toFixed(4) : Math.round(actual)) + ' / 기대 ' + expected);
   }
   function show(label, c) {
     cases.push({ label: label, holidayHours: c.holidayHours, weeklyPay: c.weeklyPay, holidayPay: c.holidayPay,

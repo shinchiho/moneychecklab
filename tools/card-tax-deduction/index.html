@@ -419,8 +419,14 @@
     } else if (c.total === 0) {
       out.push('<div class="callout warn">문턱은 넘었지만 공제액이 0원입니다. 사용액이 문턱을 아주 조금 넘은 경우입니다.</div>');
     }
-    if (c.card >= c.threshold && p.spend > 0 && p.addDebit > p.addCard) {
-      out.push('<div class="callout ok"><b>12월 지출 ' + won(p.spend) + '은 체크카드·현금영수증이 유리합니다.</b> 같은 금액을 써도 공제가 ' + won(p.addDebit - p.addCard) + ' 더 늘어납니다(절세 약 ' + won((p.addDebit - p.addCard) * c.taxRate * 1.1) + ').</div>');
+    if (c.card >= c.threshold && p.spend > 0 && (p.addDebit > 0 || p.addMarket > 0)) {
+      var bestGain = Math.max(p.addDebit, p.addCard, p.addMarket);
+      if (p.addMarket > p.addDebit) {
+        out.push('<div class="callout ok"><b>12월 지출 ' + won(p.spend) + '은 전통시장·대중교통에서 쓰는 것이 가장 유리합니다.</b> 공제가 ' + won(p.addMarket) + ' 늘어납니다(체크카드·현금 ' + won(p.addDebit) + ', 신용카드 ' + won(p.addCard) + '). 절세 약 ' + won(p.addMarket * c.taxRate * 1.1) + '.</div>');
+      } else if (p.addDebit > p.addCard) {
+        out.push('<div class="callout ok"><b>12월 지출 ' + won(p.spend) + '은 체크카드·현금영수증이 유리합니다.</b> 같은 금액을 써도 공제가 ' + won(p.addDebit - p.addCard) + ' 더 늘어납니다(절세 약 ' + won((p.addDebit - p.addCard) * c.taxRate * 1.1) + ').</div>');
+        if (bestGain > 0) { /* 전통시장 대안은 위 비교표에 표시 */ }
+      }
     } else if (c.card < c.threshold && p.spend > 0) {
       out.push('<div class="callout info">신용카드 사용액이 아직 문턱 아래라 결제수단을 바꿔도 공제 증가액은 같습니다(신용 +' + won(p.addCard) + ', 체크 +' + won(p.addDebit) + ').</div>');
     }
