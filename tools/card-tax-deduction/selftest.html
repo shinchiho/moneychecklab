@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>계산 엔진 자체 테스트 — 신용카드 소득공제 | 머니체크 랩</title>
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body>
+<div class="wrap-narrow">
+  <h1 style="font-size:20px;">신용카드 소득공제 엔진 자체 테스트</h1>
+  <p class="src">아래 값은 본문 사례 표와 같은 입력으로 엔진을 돌린 결과입니다. 손으로 검산한 기대값과 대조합니다.</p>
+  <pre id="out" style="white-space:pre-wrap;font-size:13px;line-height:1.6;"></pre>
+</div>
+<script src="engine.js"></script>
+<script>
+(function () {
+  var lines = [], fails = 0, cases = [];
+  function eq(name, actual, expected) {
+    var ok = Math.abs(actual - expected) < 0.5;
+    if (!ok) fails++;
+    lines.push((ok ? 'PASS ' : 'FAIL ') + name + ' — 실제 ' + Math.round(actual) + ' / 기대 ' + Math.round(expected));
+  }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+  // 사례 1 — 총급여 4,000만, 문턱을 신용카드로 다 채운 경우
+  var c1 = MCL.calc({ gross: 40000000, card: 10000000, debit: 5000000, market: 0, transit: 0, culture: 0, children: 0, taxRate: 0.15 });
+  eq('사례1 문턱', c1.threshold, 10000000);
+  eq('사례1 공제대상(신용)', c1.cardTaxable, 0);
+  eq('사례1 공제액', c1.total, 1500000);
+  eq('사례1 절세액', c1.saving, 247500);
+  cases.push({ label: '사례1', out: c1 });
+
+  // 사례 2 — 총급여 5,000만, 자녀 2명(기본한도 400만)
+  var c2 = MCL.calc({ gross: 50000000, card: 18000000, debit: 6000000, market: 1500000, transit: 1000000, culture: 600000, children: 2, taxRate: 0.15 });
+  eq('사례2 문턱', c2.threshold, 12500000);
+  eq('사례2 신용 공제', c2.partCard, 825000);
+  eq('사례2 체크·현금 공제', c2.partDebit, 1800000);
+  eq('사례2 문화체육 공제', c2.partCulture, 180000);
+  eq('사례2 전통시장 공제', c2.partMarket, 600000);
+  eq('사례2 대중교통 공제', c2.partTransit, 400000);
+  eq('사례2 기본한도', c2.limitBase, 4000000);
+  eq('사례2 공제액', c2.total, 3805000);
+  eq('사례2 절세액', c2.saving, 627825);
+  cases.push({ label: '사례2', out: c2 });
+
+  // 사례 3 — 총급여 8,000만, 기본한도 250만에서 잘리는 경우
+  var c3 = MCL.calc({ gross: 80000000, card: 35000000, debit: 5000000, market: 0, transit: 0, culture: 0, children: 0, taxRate: 0.24 });
+  eq('사례3 기본한도', c3.limitBase, 2500000);
+  eq('사례3 계산상 공제', c3.raw, 3750000);
+  eq('사례3 최종 공제', c3.total, 2500000);
+  eq('사례3 절세액', c3.saving, 660000);
+  cases.push({ label: '사례3', out: c3 });
+
+  // 사례 4 — 추가한도가 작동하는 경우
+  var c4 = MCL.calc({ gross: 60000000, card: 20000000, debit: 8000000, market: 3000000, transit: 1200000, culture: 0, children: 1, taxRate: 0.15 });
+  eq('사례4 기본한도', c4.limitBase, 3500000);
+  eq('사례4 초과분', c4.overflow, 1330000);
+  eq('사례4 추가공제', c4.extra, 1330000);
+  eq('사례4 최종 공제', c4.total, 4830000);
+  eq('사례4 절세액', c4.saving, 796950);
+  cases.push({ label: '사례4', out: c4 });
+
+  // 12월 전환 비교 — 문턱을 신용카드로 넘긴 상태에서 100만원 추가 지출
+  var p = MCL.project({ gross: 50000000, card: 15000000, debit: 0, market: 0, transit: 0, culture: 0, children: 0, taxRate: 0.15 }, 1000000);
+  eq('전환비교 체크카드 증가', p.addDebit, 300000);
+  eq('전환비교 신용카드 증가', p.addCard, 150000);
+
+  document.getElementById('out').textContent = lines.join('\n') + '\n\n결과 ' + (fails ? fails + '건 실패' : '전체 통과') + '\n\n[CASES]\n' + JSON.stringify(cases, null, 1);
+})();
+</script>
+</body>
+</html>

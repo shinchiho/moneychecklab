@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>계산 엔진 자체 테스트 — 근로·자녀장려금 | 머니체크 랩</title>
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body>
+<div class="wrap-narrow">
+  <h1 style="font-size:20px;">근로·자녀장려금 엔진 자체 테스트</h1>
+  <p class="src">2025년 귀속 기준입니다. 기대값은 점증·평탄·점감 산식으로 따로 검산한 값입니다.</p>
+  <pre id="out" style="white-space:pre-wrap;font-size:13px;line-height:1.6;"></pre>
+</div>
+<script src="engine.js"></script>
+<script>
+(function () {
+  var lines = [], fails = 0, cases = [];
+  function eq(name, actual, expected, tol) {
+    var ok = Math.abs(actual - expected) <= (tol === undefined ? 10 : tol);
+    if (!ok) fails++;
+    lines.push((ok ? 'PASS ' : 'FAIL ') + name + ' — 실제 ' + actual + ' / 기대 ' + expected);
+  }
+  function show(label, c) {
+    cases.push({ label: label, type: c.houseName, income: c.income, asset: c.asset, children: c.children,
+      phase: c.phase, eitc: c.eitc, child: c.child, total: c.total, factor: c.factor, eligible: c.eligible });
+  }
+
+  var c1 = MCL.calc({ type: 'single', income: 9000000, asset: 50000000, children: 0 });
+  eq('사례1 구간', c1.phase === 'flat' ? 1 : 0, 1, 0);
+  eq('사례1 근로장려금', c1.eitc, 1650000);
+  show('사례1', c1);
+
+  var c2 = MCL.calc({ type: 'single', income: 12000000, asset: 50000000, children: 0 });
+  eq('사례2 구간', c2.phase === 'fall' ? 1 : 0, 1, 0);
+  eq('사례2 근로장려금', c2.eitc, 1269230);
+  show('사례2', c2);
+
+  var c3 = MCL.calc({ type: 'singleEarner', income: 25000000, asset: 180000000, children: 2 });
+  eq('사례3 재산 50%', c3.factor, 0.5, 0);
+  eq('사례3 근로장려금', c3.eitc, 554165);
+  eq('사례3 자녀 1인당', c3.childPer, 959180);
+  eq('사례3 자녀장려금', c3.child, 959180);
+  eq('사례3 합계', c3.total, 1513345);
+  show('사례3', c3);
+
+  var c4 = MCL.calc({ type: 'dual', income: 40000000, asset: 100000000, children: 1 });
+  eq('사례4 근로장려금', c4.eitc, 488880);
+  eq('사례4 자녀장려금', c4.child, 833330);
+  eq('사례4 합계', c4.total, 1322210);
+  show('사례4', c4);
+
+  var c5 = MCL.calc({ type: 'single', income: 25000000, asset: 50000000, children: 0 });
+  eq('사례5 소득 초과', c5.eligible ? 0 : 1, 1, 0);
+  eq('사례5 지급액', c5.total, 0, 0);
+
+  document.getElementById('out').textContent = lines.join('\n') + '\n\n결과 ' + (fails ? fails + '건 실패' : '전체 통과') + '\n\n[CASES]\n' + JSON.stringify(cases, null, 1);
+})();
+</script>
+</body>
+</html>

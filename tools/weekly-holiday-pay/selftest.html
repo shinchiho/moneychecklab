@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>계산 엔진 자체 테스트 — 최저임금·주휴수당 | 머니체크 랩</title>
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body>
+<div class="wrap-narrow">
+  <h1 style="font-size:20px;">최저임금·주휴수당 엔진 자체 테스트</h1>
+  <p class="src">본문 사례 표와 같은 입력입니다. 고시 월 환산액(209시간)과 대조합니다.</p>
+  <pre id="out" style="white-space:pre-wrap;font-size:13px;line-height:1.6;"></pre>
+</div>
+<script src="engine.js"></script>
+<script>
+(function () {
+  var lines = [], fails = 0, cases = [];
+  function eq(name, actual, expected, tol) {
+    var ok = Math.abs(actual - expected) <= (tol === undefined ? 1 : tol);
+    if (!ok) fails++;
+    lines.push((ok ? 'PASS ' : 'FAIL ') + name + ' — 실제 ' + Math.round(actual) + ' / 기대 ' + expected);
+  }
+  function show(label, c) {
+    cases.push({ label: label, holidayHours: c.holidayHours, weeklyPay: c.weeklyPay, holidayPay: c.holidayPay,
+      weeklyTotal: c.weeklyTotal, effective: Math.round(c.effective), monthlyHours: Math.round(c.monthlyHours * 100) / 100,
+      monthly: Math.round(c.monthly), yearly: Math.round(c.yearly) });
+  }
+
+  eq('2026 고시 월 환산', MCL.officialMonthly(2026), 2156880, 0);
+  eq('2027 고시 월 환산', MCL.officialMonthly(2027), 2236300, 0);
+  eq('인상률(%)', MCL.raiseRate() * 100, 3.6822, 0.001);
+
+  var c1 = MCL.calc({ wage: 10700, weeklyHours: 40, workDays: 5 });
+  eq('사례1 주휴시간', c1.holidayHours, 8, 0);
+  eq('사례1 주급', c1.weeklyPay, 428000, 0);
+  eq('사례1 주휴수당', c1.holidayPay, 85600, 0);
+  eq('사례1 실질시급', c1.effective, 12840, 0);
+  eq('사례1 월 환산', c1.monthly, 2231592, 1);
+  show('사례1', c1);
+
+  var c2 = MCL.calc({ wage: 10700, weeklyHours: 20, workDays: 3 });
+  eq('사례2 주휴시간', c2.holidayHours, 4, 0);
+  eq('사례2 주휴수당', c2.holidayPay, 42800, 0);
+  eq('사례2 실질시급', c2.effective, 12840, 0);
+  eq('사례2 월 환산', c2.monthly, 1115796, 1);
+  show('사례2', c2);
+
+  var c3 = MCL.calc({ wage: 10320, weeklyHours: 14, workDays: 2 });
+  eq('사례3 15시간 미만 주휴', c3.holidayPay, 0, 0);
+  eq('사례3 주급', c3.weeklyPay, 144480, 0);
+  eq('사례3 월 환산', c3.monthly, 627766, 1);
+  show('사례3', c3);
+
+  var cmp = MCL.compareYears(40);
+  eq('비교 2026 월', cmp[0].monthly, 2152339, 1);
+  eq('비교 2027 월', cmp[1].monthly, 2231592, 1);
+  eq('비교 차액', cmp[1].monthly - cmp[0].monthly, 79253, 1);
+
+  document.getElementById('out').textContent = lines.join('\n') + '\n\n결과 ' + (fails ? fails + '건 실패' : '전체 통과') + '\n\n[CASES]\n' + JSON.stringify({ cases: cases, compare: cmp.map(function (x) { return { year: x.year, monthly: Math.round(x.monthly), effective: Math.round(x.effective) }; }) }, null, 1);
+})();
+</script>
+</body>
+</html>

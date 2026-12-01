@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>머니체크 랩 — 야간수당·실업급여·월세공제·육아지원금 1분 계산</title>
-<meta name="description" content="야간·교대수당, 실업급여, 월세 세액공제, 육아·아동 지원금을 2026년 최신 기준으로 1분 만에 계산합니다. 회원가입 없음, 입력값 저장 없음, 무료.">
+<title>머니체크 랩 — 연말정산 카드공제·퇴직금·주휴수당·근로장려금 1분 계산</title>
+<meta name="description" content="연말정산 신용카드 소득공제, 퇴직금·연차수당, 2027 최저임금·주휴수당, 근로·자녀장려금까지 2026년 최신 기준으로 1분 만에 계산합니다. 회원가입 없음, 입력값 저장 없음, 무료.">
 <meta name="theme-color" content="#2f5bff">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="jAKhxTyN0AnIRNlsxgCzTN6Apvseieq3X-dXtEp0L0U" />
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="머니체크 랩">
 <meta property="og:title" content="머니체크 랩 — 돈이 되는 계산, 1분이면 끝">
-<meta property="og:description" content="야간수당·실업급여·월세 세금 환급·육아 지원금을 2026년 기준으로 바로 계산합니다.">
+<meta property="og:description" content="연말정산 카드공제·퇴직금·주휴수당·근로장려금까지 2026년 기준으로 바로 계산합니다.">
 <meta property="og:url" content="https://shinchiho.github.io/moneychecklab/">
 <meta property="og:image" content="https://shinchiho.github.io/moneychecklab/assets/og-cover.png">
 <meta property="og:locale" content="ko_KR">
@@ -27,9 +27,13 @@
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web (모바일·PC)",
   "inLanguage": "ko-KR",
-  "description": "야간·교대수당, 실업급여, 월세 세액공제, 육아·아동 지원금을 2026년 기준으로 계산하는 무료 웹 도구 모음.",
+  "description": "연말정산 카드 소득공제, 퇴직금·연차수당, 최저임금·주휴수당, 근로·자녀장려금, 야간·교대수당, 실업급여, 월세 세액공제, 육아·아동 지원금을 2026년 기준으로 계산하는 무료 웹 도구 모음.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
+    "연말정산 신용카드·체크카드 소득공제와 12월 전환 진단",
+    "퇴직금과 미사용 연차수당 합산 계산",
+    "2026·2027 최저임금과 주휴수당 포함 실질 시급 계산",
+    "근로장려금·자녀장려금 자격과 예상액 진단",
     "야간·교대수당 및 연장근로 계산",
     "실업급여 모의계산과 수급자격 진단",
     "월세 세액공제 및 연말정산 환급 진단",
@@ -63,7 +67,7 @@
       "name": "기준은 언제 자료인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "2026년 11월 29일 기준입니다. 2026년 최저임금 10,320원, 2026년 구직급여 1일 상한 68,100원·하한 66,048원, 2026년 귀속 월세 세액공제 15%·17%, 2026년 부모급여·아동수당·첫만남이용권을 반영했습니다. 이미 확정 고시된 2027년 최저임금 10,700원도 선택할 수 있습니다."
+        "text": "2026년 12월 1일 기준입니다. 2026년 최저임금 10,320원, 확정 고시된 2027년 최저임금 10,700원, 2026년 사용분 신용카드 소득공제(신용 15%·체크 30%·전통시장·대중교통 40%, 자녀 수 가산한도), 2025년 귀속 근로·자녀장려금, 2026년 구직급여 1일 상한 68,100원·하한 66,048원, 2026년 귀속 월세 세액공제 15%·17%, 2026년 부모급여·아동수당·첫만남이용권을 반영했습니다."
       }
     },
     {
@@ -116,7 +120,7 @@
     <div class="hero-grid">
       <div>
         <h1>내 돈, <em>1분</em>이면<br>계산이 끝납니다</h1>
-        <p>야간수당부터 실업급여, 월세 세금 환급, 육아 지원금까지. 2026년 최신 기준을 반영한 계산기 네 가지를 한곳에 모았습니다. 가입 없이, 입력값 저장 없이 바로 확인하세요.</p>
+        <p>연말정산 카드공제부터 퇴직금, 2027 최저임금·주휴수당, 근로장려금까지. 2026년 최신 기준을 반영한 계산기 여덟 가지를 한곳에 모았습니다. 가입 없이, 입력값 저장 없이 바로 확인하세요.</p>
         <div class="hero-meta">
           <span class="pill">기준일 <b>2026.12.01</b></span>
           <span class="pill">최저임금 <b>2026년 10,320원</b></span>
@@ -126,10 +130,12 @@
       <aside class="factcard" aria-label="2026년 주요 기준값">
         <div class="factcard-head">2026년 기준값</div>
         <div class="kv"><span>최저임금</span><b>10,320원</b></div>
+        <div class="kv"><span>카드 공제 기본한도</span><b>300만 원</b></div>
         <div class="kv"><span>구직급여 1일 상한</span><b>68,100원</b></div>
         <div class="kv"><span>월세 공제 한도</span><b>연 1,000만 원</b></div>
+        <div class="kv"><span>근로장려금 최대 (맞벌이)</span><b>330만 원</b></div>
         <div class="kv"><span>부모급여 (0세)</span><b>월 100만 원</b></div>
-        <div class="factcard-foot">2027년 최저임금은 10,700원으로 확정 고시되었습니다.</div>
+        <div class="factcard-foot">2027년 최저임금은 10,700원(월 2,236,300원)으로 확정 고시되었습니다.</div>
       </aside>
     </div>
   </section>
@@ -138,14 +144,14 @@
     <div class="search">
       <span class="ico" aria-hidden="true">🔍</span>
       <label class="sr-only" for="q">계산기 검색</label>
-      <input id="q" type="search" placeholder="무엇을 계산할까요? 예: 야간수당, 실업급여" autocomplete="off">
+      <input id="q" type="search" placeholder="무엇을 계산할까요? 예: 카드공제, 퇴직금, 주휴수당" autocomplete="off">
     </div>
     <div class="chips" id="cats" role="group" aria-label="분류 필터">
-      <button class="chip" data-cat="all" aria-pressed="true">전체 4</button>
-      <button class="chip" data-cat="pay" aria-pressed="false">급여·노동</button>
-      <button class="chip" data-cat="job" aria-pressed="false">실업·소득</button>
-      <button class="chip" data-cat="tax" aria-pressed="false">세금·환급</button>
-      <button class="chip" data-cat="care" aria-pressed="false">육아·지원금</button>
+      <button class="chip" data-cat="all" aria-pressed="true">전체 8</button>
+      <button class="chip" data-cat="pay" aria-pressed="false">급여·노동 3</button>
+      <button class="chip" data-cat="job" aria-pressed="false">실업·소득 1</button>
+      <button class="chip" data-cat="tax" aria-pressed="false">세금·환급 2</button>
+      <button class="chip" data-cat="benefit" aria-pressed="false">지원금 2</button>
     </div>
 
     <div class="tool-grid" id="grid">
@@ -173,11 +179,43 @@
         <span class="go">계산하기 →</span>
       </a>
 
-      <a class="tool-card" href="tools/child-benefit/index.html" data-cat="care" data-key="부모급여 아동수당 첫만남이용권 출산지원금 육아수당 산후조리비 출생축하금 지원금">
-        <span class="cat">육아·지원금</span>
+      <a class="tool-card" href="tools/child-benefit/index.html" data-cat="benefit" data-key="부모급여 아동수당 첫만남이용권 출산지원금 육아수당 산후조리비 출생축하금 지원금">
+        <span class="cat">지원금</span>
         <span class="ic" aria-hidden="true">👶</span>
         <h3>육아·아동 지원금 통합 자격 진단기</h3>
         <p>아이 생년월만 넣으면 부모급여·아동수당·첫만남이용권과 지자체 지원금까지 지금 받을 금액을 정리합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+
+      <a class="tool-card" href="tools/card-tax-deduction/index.html" data-cat="tax" data-key="연말정산 신용카드 체크카드 소득공제 12월 총급여 25% 15% 30% 전통시장 대중교통 40% 자녀 한도 문화체육">
+        <span class="cat">세금·환급</span>
+        <span class="ic" aria-hidden="true">💳</span>
+        <h3>연말정산 신용·체크카드 소득공제 계산기</h3>
+        <p>총급여 25% 문턱과 결제수단별 공제율, 자녀 수 한도까지 반영해 올해 공제액과 12월 전환 이득을 계산합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+
+      <a class="tool-card" href="tools/severance-leave/index.html" data-cat="pay" data-key="퇴직금 연차수당 미사용 연차 평균임금 통상임금 퇴사 정산 근속일수 상여금 3개월">
+        <span class="cat">급여·노동</span>
+        <span class="ic" aria-hidden="true">📄</span>
+        <h3>퇴직금 &amp; 미사용 연차수당 계산기</h3>
+        <p>퇴직 전 3개월 임금으로 1일 평균임금을 구해 퇴직금을 계산하고, 남은 연차수당까지 더해 세전 정산액을 보여줍니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+
+      <a class="tool-card" href="tools/weekly-holiday-pay/index.html" data-cat="pay" data-key="2027 최저임금 10,700 10,320 주휴수당 주 15시간 실질 시급 월 환산 209시간 알바 단시간">
+        <span class="cat">급여·노동</span>
+        <span class="ic" aria-hidden="true">📅</span>
+        <h3>2027 최저임금 &amp; 주휴수당 계산기</h3>
+        <p>주휴수당을 포함한 실질 시급과 월 환산액을 계산하고, 2026년·2027년 최저임금을 같은 근무시간으로 비교합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+
+      <a class="tool-card" href="tools/earned-income-credit/index.html" data-cat="benefit" data-key="근로장려금 자녀장려금 EITC 소득요건 재산 2.4억 단독 홑벌이 맞벌이 165만 285만 330만 기한후신청">
+        <span class="cat">지원금</span>
+        <span class="ic" aria-hidden="true">🧾</span>
+        <h3>근로장려금·자녀장려금 자격 진단기</h3>
+        <p>가구 유형과 소득·재산만 넣으면 받을 수 있는지, 받는다면 얼마인지 점증·평탄·점감 구간으로 진단합니다.</p>
         <span class="go">계산하기 →</span>
       </a>
     </div>
@@ -206,6 +244,10 @@
         <tr><th>계산기</th><th>반영 기준과 출처</th></tr>
       </thead>
       <tbody>
+        <tr><td>연말정산 카드 소득공제</td><td>2026년 사용분 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만원(자녀 2명 이상 400만원)<br><span class="src">조세특례제한법 제126조의2, 국세청 연말정산 안내</span></td></tr>
+        <tr><td>퇴직금·연차수당</td><td>1일 평균임금 × 30일 × 재직일수 ÷ 365, 통상임금 하한 적용<br><span class="src">근로자퇴직급여 보장법 제8조, 근로기준법 제2조·제60조</span></td></tr>
+        <tr><td>최저임금·주휴수당</td><td>2026년 10,320원 · 2027년 10,700원(월 209시간 2,236,300원), 주 15시간 이상 주휴<br><span class="src">고용노동부 고시 제2025-47호·제2026-60호, 근로기준법 제55조</span></td></tr>
+        <tr><td>근로·자녀장려금</td><td>2025년 귀속 단독 165만·홑벌이 285만·맞벌이 330만원, 재산 2.4억원 미만<br><span class="src">조세특례제한법 제100조의2~7, 시행령 별표 11, 국세청 안내</span></td></tr>
         <tr><td>야간·교대수당</td><td>2026년 최저임금 10,320원 · 2027년 10,700원<br><span class="src">고용노동부 고시 제2025-47호·제2026-60호</span></td></tr>
         <tr><td>실업급여</td><td>2026년 1일 상한 68,100원 · 하한 66,048원(8시간)<br><span class="src">고용보험법 제46조·시행령 제68조, 고용노동부 안내(2026.2)</span></td></tr>
         <tr><td>월세 세액공제</td><td>2026년 귀속 15%·17%, 연 1,000만 원 한도<br><span class="src">조세특례제한법 제95조의2, 국세청 안내</span></td></tr>
@@ -228,6 +270,10 @@
         <tr><th>이런 상황이라면</th><th>이 계산기</th></tr>
       </thead>
       <tbody>
+        <tr><td>12월 결제를 신용카드로 할지 체크카드로 할지 모르겠다</td><td><a href="tools/card-tax-deduction/index.html">카드 소득공제 계산기</a> — 총급여 25% 문턱과 한도, 전환 이득 비교</td></tr>
+        <tr><td>연말에 그만두면서 퇴직금과 남은 연차를 정산해야 한다</td><td><a href="tools/severance-leave/index.html">퇴직금·연차수당 계산기</a> — 평균임금·통상임금과 미사용 연차 합산</td></tr>
+        <tr><td>2027년 최저임금과 주휴수당을 넣은 실질 시급이 궁금하다</td><td><a href="tools/weekly-holiday-pay/index.html">최저임금·주휴수당 계산기</a> — 2026·2027 비교와 월 환산</td></tr>
+        <tr><td>소득이 적은데 받을 수 있는 장려금이 있는지 모르겠다</td><td><a href="tools/earned-income-credit/index.html">근로·자녀장려금 진단기</a> — 가구 유형과 소득·재산 요건 점검</td></tr>
         <tr><td>밤·새벽 근무를 시작했는데 급여명세서의 야간수당이 맞는지 모르겠다</td><td><a href="tools/night-pay/index.html">야간·교대수당 계산기</a> — 가산이 몇 겹인지, 주휴수당이 붙는지 함께 확인</td></tr>
         <tr><td>계약 만료·권고사직으로 그만두게 되어 생활비 계획을 세워야 한다</td><td><a href="tools/unemployment/index.html">실업급여 모의계산</a> — 하루 얼마를 며칠 받는지, 자격이 되는지 진단</td></tr>
         <tr><td>월세를 내면서 연말정산에서 돌려받을 수 있는지 궁금하다</td><td><a href="tools/rent-tax/index.html">월세 세액공제 계산기</a> — 공제율과 한도, 자격 요건 점검</td></tr>
@@ -238,8 +284,8 @@
     <h2>확정된 것과 아닌 것을 구분합니다</h2>
     <p>제도는 매년 바뀌고, 국회를 지나야 확정되는 안도 많습니다. 확정 전 제도를 계산 결과에 넣으면 이용자가 실제보다 많은 금액을 기대하게 되므로, 이 사이트는 <strong>이미 고시·공포된 기준만 계산에 넣고</strong> 나머지는 안내 문구로만 남깁니다.</p>
     <ul>
-      <li><strong>계산에 넣은 것</strong> — 2026년 최저임금 10,320원, 2027년 최저임금 10,700원(확정 고시), 2026년 구직급여 1일 상한 68,100원·하한 66,048원, 2026년 귀속 월세 세액공제 15%·17%·연 1,000만 원 한도, 2026년 부모급여·아동수당·첫만남이용권.</li>
-      <li><strong>안내만 하는 것</strong> — 월세 세액공제 한도 확대안(연 1,400만 원), 2027년 아이맞이지원금·아동기본수당 개편안, 2027년 실업급여 상한액·지급방식 개편안. 모두 법령 개정 전이라 계산에는 반영하지 않았습니다.</li>
+      <li><strong>계산에 넣은 것</strong> — 2026년 최저임금 10,320원, 2027년 최저임금 10,700원(확정 고시), 2026년 사용분 신용카드 등 소득공제(신용 15%·체크 30%·전통시장·대중교통 40%, 자녀 수 가산한도), 2025년 귀속 근로·자녀장려금, 2026년 구직급여 1일 상한 68,100원·하한 66,048원, 2026년 귀속 월세 세액공제 15%·17%·연 1,000만 원 한도, 2026년 부모급여·아동수당·첫만남이용권.</li>
+      <li><strong>안내만 하는 것</strong> — 2027년 사용분부터의 대중교통 40% 우대 종료·추가한도 축소(2026년 8월 정부안), 2027년 귀속분 근로장려금 확대(단독 180만·홑벌이 310만·맞벌이 360만원), 월세 세액공제 한도 확대안(연 1,400만 원), 2027년 아이맞이지원금·아동기본수당 개편안, 2027년 실업급여 상한액·지급방식 개편안. 모두 법령 개정 전이라 계산에는 반영하지 않았습니다.</li>
     </ul>
 
     <p style="margin-top:14px;"><a href="about.html">머니체크 랩을 만든 사람과 편집 원칙 보기 →</a></p>
@@ -278,7 +324,7 @@
     </details>
     <details>
       <summary>기준은 언제 자료인가요?</summary>
-      <p>2026년 11월 29일 기준입니다. 2026년 최저임금 10,320원, 2026년 구직급여 1일 상한 68,100원·하한 66,048원, 2026년 귀속 월세 세액공제 15%·17%, 2026년 부모급여·아동수당·첫만남이용권을 반영했습니다. 확정 고시된 2027년 최저임금 10,700원도 선택할 수 있습니다.</p>
+      <p>2026년 12월 1일 기준입니다. 2026년 최저임금 10,320원과 확정 고시된 2027년 최저임금 10,700원, 2026년 사용분 신용카드 등 소득공제(신용 15%·체크 30%·전통시장·대중교통 40%, 자녀 수 가산한도), 2025년 귀속 근로·자녀장려금, 2026년 구직급여 1일 상한 68,100원·하한 66,048원, 2026년 귀속 월세 세액공제 15%·17%, 2026년 부모급여·아동수당·첫만남이용권을 반영했습니다.</p>
     </details>
     <details>
       <summary>무료인가요?</summary>

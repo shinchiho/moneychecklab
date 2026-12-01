@@ -7,6 +7,30 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://shinchiho.github.io/moneychecklab/tools/card-tax-deduction/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shinchiho.github.io/moneychecklab/tools/severance-leave/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shinchiho.github.io/moneychecklab/tools/weekly-holiday-pay/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shinchiho.github.io/moneychecklab/tools/earned-income-credit/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://shinchiho.github.io/moneychecklab/tools/night-pay/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
